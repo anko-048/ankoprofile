@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ja" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>あんこ | 地理系YouTuber 公式プロフィール</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts (Inter & Noto Sans JP) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#060a14',
+                            900: '#0b1120',
+                            800: '#131d33',
+                            700: '#1e2c4a',
+                        },
+                        anko: {
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060a14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        /* Subtle Geography Grid Background */
+        .geo-grid-bg {
+            background-image: 
+                linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Subtle Floating Animation */
+        @keyframes float-slow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float-slow {
+            animation: float-slow 4.5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-navy-950 text-slate-100 min-h-screen flex flex-col selection:bg-anko-500 selection:text-white relative overflow-x-hidden">
+
+    <!-- Decorative Background SVG (Contour Lines & Meridians) -->
+    <div class="fixed inset-0 geo-grid-bg pointer-events-none z-0"></div>
+    <svg class="fixed top-0 right-0 w-[600px] sm:w-[900px] h-[600px] sm:h-[900px] opacity-[0.07] pointer-events-none z-0 -translate-y-1/4 translate-x-1/4 text-anko-400" viewBox="0 0 800 800" fill="none" stroke="currentColor" stroke-width="1.2">
+        <circle cx="400" cy="400" r="120" stroke-dasharray="6 6"/>
+        <circle cx="400" cy="400" r="220"/>
+        <circle cx="400" cy="400" r="320" stroke-dasharray="4 8"/>
+        <path d="M 100,400 Q 250,280 400,400 T 700,400" stroke-width="1"/>
+        <path d="M 80,320 Q 240,180 420,310 T 720,300" stroke-width="0.9"/>
+        <path d="M 120,480 Q 280,380 440,490 T 680,460" stroke-width="0.9"/>
+        <line x1="400" y1="0" x2="400" y2="800" stroke-dasharray="3 6"/>
+        <line x1="0" y1="400" x2="800" y2="400" stroke-dasharray="3 6"/>
+    </svg>
+
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-50 bg-navy-900/85 backdrop-blur-md border-b border-slate-800/80 shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2.5 group shrink-0">
+                <img src="1000016486.png" alt="あんこ アイコン" class="w-9 h-9 rounded-xl object-cover border border-anko-400/60 shadow-lg shadow-anko-500/20 group-hover:scale-105 transition" onerror="this.src='https://placehold.co/36x36/0ea5e9/ffffff?text=A';">
+                <span class="font-black text-base sm:text-lg tracking-tight text-white">
+                    あんこ <span class="text-slate-500 font-normal mx-1">|</span> <span class="text-xs sm:text-sm font-bold text-anko-400">地理系YouTuber</span>
+                </span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-bold text-slate-300">
+                <a href="#about" class="hover:text-anko-400 transition">プロフィール</a>
+                <a href="#activities" class="hover:text-anko-400 transition">活動内容・好きなこと</a>
+                <a href="#works" class="hover:text-anko-400 transition">制作物</a>
+            </nav>
+
+            <!-- CTA Button to Earthquake Monitor -->
+            <div class="flex items-center gap-2">
+                <a href="anko_earthquake_monitor.html" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-anko-500 to-anko-600 hover:from-anko-400 hover:to-anko-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-anko-500/25 transition flex items-center gap-2 hover:-translate-y-0.5">
+                    <i class="fa-solid fa-earth-asia"></i>
+                    <span class="hidden sm:inline">地震情報モニターへ</span>
+                    <span class="sm:hidden">地震モニター</span>
+                </a>
+                <!-- Mobile Menu Toggle -->
+                <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-lg text-slate-300 hover:bg-navy-800 hover:text-white transition" aria-label="メニューを開く">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobileMenu" class="hidden md:hidden bg-navy-900 border-b border-slate-800 px-4 py-3 space-y-2 text-sm font-bold">
+            <a href="#about" class="block py-2 text-slate-300 hover:text-anko-400">プロフィール</a>
+            <a href="#activities" class="block py-2 text-slate-300 hover:text-anko-400">活動内容・好きなこと</a>
+            <a href="#works" class="block py-2 text-slate-300 hover:text-anko-400">制作物</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex-1">
+
+        <!-- Hero Section -->
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-20 sm:pt-24 sm:pb-28 flex flex-col lg:flex-row items-center gap-10 lg:gap-14">
+            <!-- Left Text Column -->
+            <div class="flex-1 text-center lg:text-left space-y-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy-800/90 border border-anko-500/30 text-anko-400 text-xs font-bold shadow">
+                    <span class="w-2 h-2 rounded-full bg-anko-400 animate-pulse"></span>
+                    <span>埼玉県発・地理系YouTuber</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight">
+                    <span class="bg-gradient-to-r from-white via-sky-100 to-anko-400 bg-clip-text text-transparent">あんこ</span>
+                    <span class="block text-xl sm:text-2xl lg:text-3xl font-bold text-slate-400 mt-3 leading-snug">
+                        日本の都道府県や地図の魅力を<br class="sm:hidden">シンプルに届けるクリエイター
+                    </span>
+                </h1>
+
+                <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                    日本の都道府県・県章・色分けした日本地図などをテーマに地理系動画を制作しています。
+                    鉄道や特急列車、地震情報モニターの制作にも取り組みながらマイペースに活動中です。
+                </p>
+
+                <!-- Hero Buttons -->
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+                    <a href="https://youtube.com/@anko_048?si=t77RyCZ29P6Nsjsv" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm shadow-lg shadow-rose-600/30 transition flex items-center gap-2.5 hover:-translate-y-0.5">
+                        <i class="fa-brands fa-youtube text-lg"></i>
+                        <span>YouTube (@anko_048)</span>
+                    </a>
+                    <a href="https://x.com/Ntw01aVAti82265" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-anko-600 hover:bg-anko-500 text-white font-bold text-sm shadow-lg shadow-anko-600/30 transition flex items-center gap-2.5 hover:-translate-y-0.5">
+                        <i class="fa-brands fa-x-twitter text-lg"></i>
+                        <span>X (@Ntw01aVAti82265)</span>
+                    </a>
+                    <button id="openContactModalBtn" type="button" class="px-5 py-3 rounded-xl bg-navy-800 hover:bg-navy-700 text-anko-400 border border-anko-500/40 font-bold text-sm transition flex items-center gap-2 hover:-translate-y-0.5 cursor-pointer">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>SNS IDをコピー</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Visual Card -->
+            <div class="w-full max-w-[340px] sm:max-w-[380px] shrink-0 animate-float-slow">
+                <div class="relative rounded-3xl bg-gradient-to-br from-navy-800 to-navy-900 border border-anko-500/30 p-6 shadow-2xl overflow-hidden">
+                    <!-- Subtle Accent Glow -->
+                    <div class="absolute -top-12 -right-12 w-36 h-36 bg-anko-400/25 rounded-full blur-2xl pointer-events-none"></div>
+                    <div class="absolute -bottom-12 -left-12 w-36 h-36 bg-anko-600/25 rounded-full blur-2xl pointer-events-none"></div>
+
+                    <div class="relative flex flex-col items-center text-center">
+                        <div class="w-28 h-28 rounded-2xl bg-gradient-to-br from-sky-300 via-anko-500 to-anko-600 p-1 shadow-xl shadow-anko-500/30 mb-4">
+                            <img src="1000016486.png" alt="あんこ 公式アイコン" class="w-full h-full rounded-[14px] object-cover bg-anko-500" onerror="this.src='https://placehold.co/112x112/0ea5e9/ffffff?text=Anko';">
+                        </div>
+                        <h2 class="text-xl font-black text-white">あんこ (Anko)</h2>
+                        <p class="text-xs font-semibold text-anko-400 mt-0.5 mb-4">35.6° N / 139.7° E • Saitama, JP</p>
+
+                        <div class="w-full grid grid-cols-2 gap-2.5 text-left">
+                            <div class="bg-navy-950/70 rounded-xl p-3 border border-slate-800">
+                                <div class="text-[10px] font-bold text-slate-400">メインテーマ</div>
+                                <div class="text-xs font-bold text-white mt-0.5">都道府県・地図塗り分け</div>
+                            </div>
+                            <div class="bg-navy-950/70 rounded-xl p-3 border border-slate-800">
+                                <div class="text-[10px] font-bold text-slate-400">好きなもの</div>
+                                <div class="text-xs font-bold text-white mt-0.5">鉄道・特急・県章</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About / Profile Section -->
+        <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 reveal">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="w-10 h-10 rounded-xl bg-anko-500/15 border border-anko-500/30 flex items-center justify-center text-anko-400">
+                    <i class="fa-solid fa-user text-lg"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight">プロフィール</h2>
+                    <p class="text-xs sm:text-sm text-slate-400">About Anko</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <!-- Main Intro Card -->
+                <div class="lg:col-span-2 bg-navy-900/90 border border-slate-800/80 rounded-2xl p-6 sm:p-8 shadow-xl space-y-4">
+                    <h3 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                        <span class="w-2 h-6 rounded-full bg-gradient-to-b from-anko-400 to-anko-600"></span>
+                        地図と地理が好きなクリエイター
+                    </h3>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                        こんにちは、地理系YouTuberの<strong class="text-white">あんこ</strong>です。
+                        日本の都道府県や県章、色分けした日本地図などを題材にした動画を制作・投稿しています。
+                    </p>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                        「見てわかりやすい」「ちょっと地理が楽しくなる」をモットーに、シンプルで見やすい動画づくりや、地震情報を確認しやすいWebツールの制作を行っています。
+                    </p>
+                </div>
+
+                <!-- Quick Profile Info Card -->
+                <div class="bg-navy-900/90 border border-slate-800/80 rounded-2xl p-6 shadow-xl flex flex-col justify-between gap-4">
+                    <div class="space-y-3.5">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-anko-500/15 text-anko-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-bold text-slate-400">活動拠点</div>
+                                <div class="text-sm font-bold text-white">埼玉県</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-anko-500/15 text-anko-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-map"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-bold text-slate-400">得意ジャンル</div>
+                                <div class="text-sm font-bold text-white">都道府県・県章・地図塗り分け</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-anko-500/15 text-anko-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-train-subway"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-bold text-slate-400">関心のあること</div>
+                                <div class="text-sm font-bold text-white">鉄道・特急列車・防災情報</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-slate-800/80 text-xs text-slate-400 flex items-center justify-between">
+                        <span>Theme Color</span>
+                        <span class="font-bold text-anko-400 flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-anko-500 inline-block"></span>
+                            Sky Blue
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activities & Interests Section -->
+        <section id="activities" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 reveal">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="w-10 h-10 rounded-xl bg-anko-500/15 border border-anko-500/30 flex items-center justify-center text-anko-400">
+                    <i class="fa-solid fa-compass text-lg"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight">活動内容・好きなこと</h2>
+                    <p class="text-xs sm:text-sm text-slate-400">Activities &amp; Interests</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Card 1: Geography Videos -->
+                <article class="group bg-navy-900/90 border border-slate-800/80 hover:border-anko-500/50 rounded-2xl p-6 shadow-xl transition duration-300 hover:-translate-y-1 flex flex-col">
+                    <div class="w-12 h-12 rounded-2xl bg-anko-500/15 border border-anko-500/30 text-anko-400 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-earth-asia"></i>
+                    </div>
+                    <h3 class="text-lg font-black text-white mb-2">地理系動画の制作</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed flex-1">
+                        日本の都道府県、県章、塗りつぶして色分けした日本地図などをテーマにした動画を制作しています。地図の形や地域ごとの特徴をわかりやすく伝えることを大切にしています。
+                    </p>
+                    <div class="mt-5 pt-4 border-t border-slate-800/80 flex flex-wrap gap-1.5">
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-navy-950 text-anko-400 border border-slate-800">都道府県</span>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-navy-950 text-anko-400 border border-slate-800">地図の塗り分け</span>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-navy-950 text-anko-400 border border-slate-800">県章</span>
+                    </div>
+                </article>
+
+                <!-- Card 2: Trains & Express -->
+                <article class="group bg-navy-900/90 border border-slate-800/80 hover:border-anko-500/50 rounded-2xl p-6 shadow-xl transition duration-300 hover:-translate-y-1 flex flex-col">
+                    <div class="w-12 h-12 rounded-2xl bg-anko-500/15 border border-anko-500/30 text-anko-400 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-train-subway"></i>
+                    </div>
+                    <h3 class="text-lg font-black text-white mb-2">鉄道・特急列車</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed flex-1">
+                        各地を結ぶ鉄道や特急列車が好きで、路線図や地理とのつながりを眺めるのを楽しんでいます。車両の撮影や移動の記録も関心のあるテーマです。
+                    </p>
+                    <div class="mt-5 pt-4 border-t border-slate-800/80 flex flex-wrap gap-1.5">
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-navy-950 text-anko-400 border border-slate-800">鉄道</span>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-navy-950 text-anko-400 border border-slate-800">特急列車</span>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-navy-950 text-anko-400 border border-slate-800">路線図</span>
+                    </div>
+                </article>
+
+                <!-- Card 3: Disaster Info Tools -->
+                <article class="group bg-navy-900/90 border border-slate-800/80 hover:border-anko-500/50 rounded-2xl p-6 shadow-xl transition duration-300 hover:-translate-y-1 flex flex-col">
+                    <div class="w-12 h-12 rounded-2xl bg-anko-500/15 border border-anko-500/30 text-anko-400 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-house-crack"></i>
+                    </div>
+                    <h3 class="text-lg font-black text-white mb-2">防災・地震情報ツール</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed flex-1">
+                        地図と公開データを組み合わせて、最新の地震情報を直感的に確認できるモニター画面など、暮らしや地理に役立つWebページを制作しています。
+                    </p>
+                    <div class="mt-5 pt-4 border-t border-slate-800/80 flex flex-wrap gap-1.5">
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-navy-950 text-anko-400 border border-slate-800">地震モニター</span>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-navy-950 text-anko-400 border border-slate-800">防災情報</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Works / Featured Section -->
+        <section id="works" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 reveal">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="w-10 h-10 rounded-xl bg-anko-500/15 border border-anko-500/30 flex items-center justify-center text-anko-400">
+                    <i class="fa-solid fa-toolbox text-lg"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight">制作物</h2>
+                    <p class="text-xs sm:text-sm text-slate-400">Featured Works</p>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-navy-900 via-navy-800/90 to-navy-900 border border-anko-500/30 rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col md:flex-row items-center gap-6 md:gap-10">
+                <div class="w-full md:w-56 h-40 rounded-2xl bg-navy-950 border border-slate-800 flex flex-col items-center justify-center relative overflow-hidden shrink-0">
+                    <div class="w-24 h-24 rounded-full border-2 border-anko-500/40 absolute animate-ping opacity-30"></div>
+                    <i class="fa-solid fa-earth-asia text-5xl text-anko-400 mb-2"></i>
+                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-anko-500/20 text-anko-400 border border-anko-500/30">LIVE MONITOR</span>
+                </div>
+                <div class="flex-1 text-center md:text-left space-y-3">
+                    <h3 class="text-xl sm:text-2xl font-black text-white">あんこ 地震情報モニター</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        P2P地震情報の公開APIと連携し、最新の地震履歴・震源地・震度別観測点をリアルタイムに確認できるWebダッシュボード。白地図モード（あんこマップ）と詳細マップモードを切り替えて閲覧できます。
+                    </p>
+                    <div class="pt-2">
+                        <a href="anko_earthquake_monitor.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-anko-500 to-anko-600 hover:from-anko-400 hover:to-anko-500 text-white font-bold text-sm shadow-lg shadow-anko-500/25 transition hover:-translate-y-0.5">
+                            <span>地震情報モニターを開く</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 bg-navy-900 border-t border-slate-800/80 py-6 px-4 sm:px-6 mt-12">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <p class="font-semibold">© 2026 あんこ</p>
+            <div class="flex items-center gap-4">
+                <a href="https://youtube.com/@anko_048?si=t77RyCZ29P6Nsjsv" target="_blank" rel="noopener noreferrer" class="hover:text-rose-400 transition flex items-center gap-1.5">
+                    <i class="fa-brands fa-youtube text-sm"></i> YouTube
+                </a>
+                <a href="https://x.com/Ntw01aVAti82265" target="_blank" rel="noopener noreferrer" class="hover:text-anko-400 transition flex items-center gap-1.5">
+                    <i class="fa-brands fa-x-twitter text-sm"></i> X
+                </a>
+                <a href="anko_earthquake_monitor.html" class="hover:text-sky-300 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-earth-asia text-sm"></i> 地震情報モニター
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SNS ID Copy Modal -->
+    <div id="contactModal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+        <div class="bg-navy-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5 relative">
+            <button id="closeContactModalBtn" type="button" class="absolute top-4 right-4 w-8 h-8 rounded-lg text-slate-400 hover:bg-navy-800 hover:text-white transition cursor-pointer flex items-center justify-center" aria-label="閉じる">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div>
+                <h3 class="text-lg font-black text-white flex items-center gap-2">
+                    <i class="fa-regular fa-paper-plane text-anko-400"></i>
+                    SNSアカウント一覧
+                </h3>
+                <p class="text-xs text-slate-400 mt-1">ハンドルIDをコピーしたり、各ページへアクセスできます。</p>
+            </div>
+
+            <div class="space-y-2.5">
+                <!-- YouTube Handle -->
+                <div class="bg-navy-950 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div class="text-[10px] font-bold text-slate-400">YouTube ハンドル</div>
+                        <div id="ytHandleText" class="text-sm font-mono font-bold text-rose-400 truncate">@anko_048</div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" data-copy-target="ytHandleText" class="copy-handle-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white transition cursor-pointer flex items-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>コピー</span>
+                        </button>
+                        <a href="https://youtube.com/@anko_048?si=t77RyCZ29P6Nsjsv" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600/40 text-xs font-bold text-rose-300 border border-rose-500/30 transition">
+                            開く
+                        </a>
+                    </div>
+                </div>
+
+                <!-- X Handle -->
+                <div class="bg-navy-950 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div class="text-[10px] font-bold text-slate-400">X (旧Twitter) ID</div>
+                        <div id="xHandleText" class="text-sm font-mono font-bold text-anko-400 truncate">@Ntw01aVAti82265</div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" data-copy-target="xHandleText" class="copy-handle-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white transition cursor-pointer flex items-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>コピー</span>
+                        </button>
+                        <a href="https://x.com/Ntw01aVAti82265" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-anko-500/20 hover:bg-anko-500/40 text-xs font-bold text-anko-400 border border-anko-500/30 transition">
+                            開く
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copy Feedback Toast -->
+            <div id="copyFeedback" class="hidden text-center text-xs font-bold text-anko-400 bg-anko-500/10 border border-anko-500/20 rounded-lg py-1.5">
+                IDをクリップボードにコピーしました！
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Interactions -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // Scroll Reveal Animation using IntersectionObserver
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            reveals.forEach(el => observer.observe(el));
+
+            // SNS ID Copy Modal Logic
+            const modal = document.getElementById('contactModal');
+            const openBtn = document.getElementById('openContactModalBtn');
+            const closeBtn = document.getElementById('closeContactModalBtn');
+            const feedback = document.getElementById('copyFeedback');
+
+            openBtn.addEventListener('click', () => {
+                modal.classList.remove('hidden');
+                feedback.classList.add('hidden');
+            });
+
+            closeBtn.addEventListener('click', () => {
+                modal.classList.add('hidden');
+            });
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) modal.classList.add('hidden');
+            });
+
+            // Copy Handles using document.execCommand('copy') for iframe compatibility
+            document.querySelectorAll('.copy-handle-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetId = btn.getAttribute('data-copy-target');
+                    const text = document.getElementById(targetId).textContent;
+                    const textarea = document.createElement('textarea');
+                    textarea.value = text;
+                    textarea.style.position = 'fixed';
+                    textarea.style.opacity = '0';
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    try {
+                        document.execCommand('copy');
+                        feedback.textContent = `${text} をコピーしました！`;
+                        feedback.classList.remove('hidden');
+                        setTimeout(() => feedback.classList.add('hidden'), 2500);
+                    } catch (err) {
+                        console.error('コピーに失敗しました', err);
+                    } finally {
+                        document.body.removeChild(textarea);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
